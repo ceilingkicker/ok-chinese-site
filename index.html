@@ -1,16 +1,222 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>replit</title>
-  <link href="style.css" rel="stylesheet" type="text/css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="OK Chinese Buffet – All-you-can-eat Chinese buffet and takeout in Oak Hill, WV." />
+  <title>OK Chinese Buffet | Oak Hill, WV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .bg-hero {
+      background-image: url('/images/storefront.jpg'); /* Change path if needed */
+      background-size: cover;
+      background-position: top;
+    }
+
+    /* Skip link helper */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      left: 0.5rem;
+      top: 0.5rem;
+      z-index: 9999;
+      width: auto;
+      height: auto;
+      padding: 0.5rem 0.75rem;
+      background: #000;
+      color: #fff;
+      border-radius: 0.375rem; /* ~rounded */
+    }
+  </style>
 </head>
+  
+<body class="bg-white text-gray-900 font-sans">
+  
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-black text-white px-3 py-2 rounded">
+    Skip to content
+  </a>
 
-<body>
-  Hello world
-  <script src="script.js"></script>
+
+  <!-- Header -->
+    <header role="banner" class="sticky top-0 z-50 bg-yellow-200/95 backdrop-blur text-red-800 p-6 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center">
+      <div>
+        <h1 class="text-3xl font-extrabold tracking-wide">OK Chinese Buffet</h1>
+        <p class="text-sm text-black">Oak Hill, WV</p>
+      </div>
+      <nav aria-label="Primary" class="mt-4 sm:mt-0 space-x-4 text-black font-medium">
+        <a href="#about" class="hover:underline focus:outline-none focus:ring-2 focus:ring-red-700 rounded">About</a>
+        <a href="#menu" class="hover:underline focus:outline-none focus:ring-2 focus:ring-red-700 rounded">Menu</a>
+        <a href="#contact" class="hover:underline focus:outline-none focus:ring-2 focus:ring-red-700 rounded">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section with Storefront Image -->
+    <main id="main" tabindex="-1" class="bg-hero text-yellow-300 py-32 text-center shadow-inner">
+    <div class="bg-black bg-opacity-60 p-6 inline-block rounded">
+      <h2 class="text-4xl font-bold mb-4 drop-shadow">All You Can Eat, All You Can Love.</h2>
+      <p class="text-lg drop-shadow">Fresh Chinese buffet and takeout options daily.</p>
+    </div>
+  </main>
+
+  <!-- About Section -->
+  <section id="about" class="max-w-3xl mx-auto py-12 px-6 scroll-mt-24">
+    <h2 class="text-2xl font-semibold mb-4 border-b-2 border-yellow-300 pb-2 text-red-700">About Us</h2>
+    <p class="text-gray-700 leading-relaxed">
+      OK Chinese Buffet offers a wide variety of delicious Chinese dishes in a relaxed buffet setting.
+      Whether you're dining in with family or grabbing takeout, we’re proud to serve the Oak Hill community with quality and flavor.
+    </p>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="bg-yellow-50 py-12 scroll-mt-24">
+    <div class="max-w-3xl mx-auto px-6">
+      <h2 class="text-2xl font-semibold mb-4 border-b-2 border-red-600 pb-2 text-red-700">Popular Buffet Items</h2>
+      <ul class="list-disc list-inside text-gray-800 space-y-1 mb-4">
+        <li>Sweet & Sour Chicken</li>
+        <li>Crab Rangoon</li>
+        <li>Egg Rolls</li>
+        <li>Fried Rice & Lo Mein</li>
+        <li>Buffet-Style Sushi</li>
+      </ul>
+      <p class="text-sm text-gray-600 italic">Note: Menu items may vary daily based on availability.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="max-w-3xl mx-auto py-12 px-6 scroll-mt-24">
+    <h2 class="text-2xl font-semibold mb-4 border-b-2 border-yellow-300 pb-2 text-red-700">Contact & Location</h2>
+    <p><strong>Address:</strong><a 
+      href="https://www.google.com/maps?q=359+Mall+Rd,+Oak+Hill,+WV+25901" 
+      target="_blank" 
+      aria-label="Get directions to OK Chinese Buffet at 359 Mall Road, Oak Hill, West Virginia 25901"
+      class="text-red-700 font-medium underline hover:text-red-900 focus:outline-none focus:ring-2 focus:ring-red-700 rounded"
+    >
+      359 Mall Rd, Oak Hill, WV 25901
+    </a>
+</p>
+    <p><strong>Phone:</strong> 
+    <a href="tel:3044658465" 
+      aria-label="Call OK Chinese Buffet at (304) 465 8465"
+      class="text-red-700 font-medium underline hover:text-red-900 focus:outline-none focus:ring-2 focus:ring-red-700 rounded">
+      (304) 465-8465
+    </a>
+
+
+
+    <!-- Hours Accordion -->
+    <div class="mt-6">
+      <h3 class="text-lg font-semibold text-red-700 mb-2">Hours</h3>
+      <p class="text-gray-800 mb-2">
+        <strong>Today:</strong> <span id="today-hours" aria-live="polite">Loading...</span>
+      </p>
+      <button
+        id="hours-toggle"
+        aria-controls="full-hours"
+        aria-expanded="false"
+        onclick="toggleHours()"
+        class="text-sm text-red-600 underline hover:text-red-800 mb-2 focus:outline-none focus:ring-2 focus:ring-red-700 rounded">
+        View Full Hours
+      </button>
+      <div id="full-hours" class="hidden transition-all">
+        <div class="grid grid-cols-2 gap-y-1 text-gray-800 mt-2">
+          <span>Sunday:</span> <span>11 AM – 9 PM</span>
+          <span>Monday:</span> <span class="text-red-600 font-medium">CLOSED</span>
+          <span>Tuesday:</span> <span>11 AM – 9 PM</span>
+          <span>Wednesday:</span> <span>11 AM – 9 PM</span>
+          <span>Thursday:</span> <span>11 AM – 10 PM</span>
+          <span>Friday:</span> <span>11 AM – 10 PM</span>
+          <span>Saturday:</span> <span>11 AM – 9 PM</span>
+        </div>
+      </div>
+    </div>
+
+      <div class="mt-4">
+        <!-- Accessible map links -->
+        <div class="space-x-3 mb-3">
+          <a href="https://www.google.com/maps?q=359+Mall+Rd,+Oak+Hill,+WV+25901"
+             target="_blank" rel="noopener"
+             class="inline-flex items-center px-3 py-2 rounded bg-red-700 text-yellow-300 font-semibold hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-700">
+            Get Directions
+          </a>
+          <a href="https://www.google.com/maps/place/OK+Chinese+Buffet+oak+hill+wv/"
+             target="_blank" rel="noopener"
+             class="inline-flex items-center px-3 py-2 rounded bg-yellow-300 text-red-800 font-semibold hover:bg-yellow-400 focus:outline-none focus:ring-2 focus:ring-red-700">
+            Open Larger Map
+          </a>
+        </div>
+
+        <!-- Map iframe (hidden from keyboard) -->
+        <iframe
+          src="https://www.google.com/maps?q=OK+Chinese+Buffet+oak+hill+wv&output=embed"
+          title="Map showing OK Chinese Buffet in Oak Hill, WV"
+          width="100%"
+          height="250"
+          class="rounded-md shadow"
+          loading="lazy"
+          tabindex="-1"
+          aria-hidden="true"
+        ></iframe>
+      </div>
+
+  </section>
+
+  <!-- Hours Script -->
+  <script>
+    const today = new Date().getDay(); // 0 = Sunday, 1 = Monday, ...
+    const hoursMap = [
+      "11 AM – 9 PM",     // Sunday
+      "CLOSED",           // Monday
+      "11 AM – 9 PM",     // Tuesday
+      "11 AM – 9 PM",     // Wednesday
+      "11 AM – 10 PM",    // Thursday
+      "11 AM – 10 PM",    // Friday
+      "11 AM – 9 PM"      // Saturday
+    ];
+    document.getElementById("today-hours").textContent = hoursMap[today];
+
+    function toggleHours() {
+      const fullHours = document.getElementById("full-hours");
+      const btn = document.getElementById("hours-toggle");
+      const isHidden = fullHours.classList.toggle("hidden"); // true if now hidden
+
+      // Update aria-expanded
+      btn.setAttribute("aria-expanded", String(!isHidden));
+
+      // Update button text
+      btn.textContent = isHidden ? "View Full Hours" : "Hide Hours";
+    }
+
+    window.toggleHours = toggleHours; // keep this so onclick still works
+  </script>
+
+
+
+  <!-- Footer -->
+  <footer role="contentinfo" class="bg-red-800 text-yellow-200 text-center p-4">
+    <p>&copy; 2025 OK Chinese Buffet | Built by <a href="http://chris-roseblock.netlify.app" target="_blank" rel="noopener noreferrer"                       aria-label="Visit the portfolio website of Chris Roseblock"                              class="underline hover:text-yellow-200 focus:outline-none focus:ring-2 focus:ring-yellow-200 rounded">Chris Roseblock</a>
+    </p>
+  </footer>
+
+  <script>
+    const header = document.querySelector('header');
+    const toggleShadow = () => {
+      if (window.scrollY > 4) {
+        header.classList.add('shadow-lg');
+      } else {
+        header.classList.remove('shadow-lg');
+      }
+    };
+    toggleShadow();
+    window.addEventListener('scroll', toggleShadow);
+  </script>
+
 </body>
-
 </html>
